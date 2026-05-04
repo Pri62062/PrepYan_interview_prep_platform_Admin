@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Users — PrepYan Admin</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo">
+      <div class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <span class="logo-name">PrepYan</span>
+      <span class="admin-badge">Admin</span>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+      <div class="nav-section">Management</div>
+      <a href="users.html" class="nav-item active"><i class="bi bi-people-fill"></i> Users</a>
+      <a href="questions.html" class="nav-item"><i class="bi bi-collection-fill"></i> Questions</a>
+      <div class="nav-section">Analytics</div>
+      <a href="attempts.html" class="nav-item"><i class="bi bi-lightning-charge-fill"></i> Attempts</a>
+      <a href="ai-logs.html" class="nav-item"><i class="bi bi-robot"></i> AI Logs</a>
+      <div class="nav-divider"></div>
+      <a href="../questions.html" class="nav-item" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View User Site</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-profile">
+        <div class="admin-av" data-admin-av>A</div>
+        <div class="admin-info">
+          <div class="admin-name" data-admin-name>Admin</div>
+          <div class="admin-role-txt">ADMIN</div>
+        </div>
+        <button class="btn-logout" data-logout title="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn"><i class="bi bi-list"></i></button>
+      <div class="topbar-title">Users <span>/ Management</span></div>
+      <div class="topbar-right">
+        <button class="icon-btn" onclick="loadUsers()" title="Refresh"><i class="bi bi-arrow-clockwise"></i></button>
+        <span class="role-chip d-none d-md-inline-flex">Admin Panel</span>
+        <button class="btn btn-secondary btn-sm" data-logout><i class="bi bi-box-arrow-right me-1"></i>Sign out</button>
+      </div>
+    </header>
+
+    <!-- PAGE BODY -->
+    <div class="page-body">
+
+      <!-- Header -->
+      <div class="pg-head fade-up">
+        <div>
+          <h1><i class="bi bi-people-fill"></i> User Management</h1>
+          <p>View, search and manage all registered users on the platform.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-strip">
+        <div class="strip-card fade-up">
+          <div class="strip-icon" style="background:var(--aclt)"><i class="bi bi-people-fill" style="color:var(--accent)"></i></div>
+          <div><div class="strip-val" id="u-total">—</div><div class="strip-lbl">Total Users</div></div>
+        </div>
+        <div class="strip-card fade-up">
+          <div class="strip-icon" style="background:var(--plt)"><i class="bi bi-shield-fill-check" style="color:var(--pink)"></i></div>
+          <div><div class="strip-val" id="u-admins" style="color:var(--pink)">—</div><div class="strip-lbl">Admins</div></div>
+        </div>
+        <div class="strip-card fade-up">
+          <div class="strip-icon" style="background:var(--blt)"><i class="bi bi-mortarboard-fill" style="color:var(--blue)"></i></div>
+          <div><div class="strip-val" id="u-students" style="color:var(--blue)">—</div><div class="strip-lbl">Students</div></div>
+        </div>
+        <div class="strip-card fade-up">
+          <div class="strip-icon" style="background:var(--glt)"><i class="bi bi-person-check-fill" style="color:var(--green)"></i></div>
+          <div><div class="strip-val" id="u-active" style="color:var(--green)">—</div><div class="strip-lbl">Active Users</div></div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="card fade-up">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><i class="bi bi-people-fill"></i> All Users</div>
+            <div class="card-sub">Manage platform users and their roles</div>
+          </div>
+          <select id="roleFilter" class="filter-sel" onchange="applyFilter()">
+            <option value="">All Roles</option>
+            <option value="USER">User</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+        </div>
+
+        <!-- Search -->
+        <div class="filter-bar" style="border-radius:0;border-top:none;border-left:none;border-right:none;border-bottom:1.5px solid var(--border);margin-bottom:0">
+          <div class="search-wrap">
+            <i class="bi bi-search"></i>
+            <input id="searchInput" class="search-inp" type="text" placeholder="Search by name or email…"/>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div id="usersPagination"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── USER DETAIL MODAL ── -->
+<div class="modal-backdrop" id="userModal">
+  <div class="modal-box sm">
+    <div class="modal-header">
+      <h3>User Details</h3>
+      <button class="modal-close" onclick="Modal.close('userModal')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body" id="userModalBody">
+      <div style="text-align:center;padding:24px"><div class="spinner spinner-lg" style="margin:0 auto"></div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('userModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONFIRM DELETE MODAL ── -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box sm">
+    <div class="modal-header">
+      <h3>Confirm Delete</h3>
+      <button class="modal-close" onclick="Modal.close('confirmModal')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body" style="text-align:center">
+      <div class="confirm-icon"><i class="bi bi-trash3-fill"></i></div>
+      <div class="confirm-title">Delete User?</div>
+      <div class="confirm-desc" id="confirmDesc">This action cannot be undone.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('confirmModal')">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">
+        <i class="bi bi-trash3-fill"></i> Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  setupShell();
+
+  let allUsers = [], filtered = [], page = 1;
+  const PER_PAGE = 10;
+  let pendingDeleteId = null;
+
+  /* ── LOAD ── */
+  async function loadUsers() {
+    tableLoading('usersBody', 5);
+    try {
+      allUsers = await http.get('/admin/users') || [];
+      updateStats(allUsers);
+      applyFilter();
+    } catch (e) {
+      tableEmpty('usersBody', 5, 'Failed to load users: ' + e.message);
+      Toast.error(e.message);
+    }
+  }
+
+  /* ── STATS ── */
+  function updateStats(users) {
+    document.getElementById('u-total').textContent    = users.length;
+    document.getElementById('u-admins').textContent   = users.filter(u => (u.role||'').toUpperCase() === 'ADMIN').length;
+    document.getElementById('u-students').textContent = users.filter(u => (u.role||'').toUpperCase() !== 'ADMIN').length;
+    document.getElementById('u-active').textContent   = users.length;
+  }
+
+  /* ── FILTER ── */
+  function applyFilter() {
+    const q    = document.getElementById('searchInput').value.toLowerCase();
+    const role = document.getElementById('roleFilter').value;
+    filtered = allUsers.filter(u =>
+      (!q    || (u.name||'').toLowerCase().includes(q) || (u.email||'').toLowerCase().includes(q)) &&
+      (!role || (u.role||'').toUpperCase() === role.toUpperCase())
+    );
+    page = 1;
+    renderTable();
+  }
+
+  /* ── RENDER TABLE ── */
+  function renderTable() {
+    const tbody = document.getElementById('usersBody');
+    const data  = filtered.slice((page-1)*PER_PAGE, page*PER_PAGE);
+
+    if (!data.length) { tableEmpty('usersBody', 5, 'No users match your search'); return; }
+
+    tbody.innerHTML = data.map((u, i) => `
+      <tr>
+        <td class="td-mono">${(page-1)*PER_PAGE + i + 1}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px">
+            ${avatarCircle(u.name, 32)}
+            <div>
+              <div class="td-bold">${esc(u.name || '—')}</div>
+              <div class="td-sub">#${u.id}</div>
+            </div>
+          </div>
+        </td>
+        <td style="color:var(--ink2);font-size:13px">${esc(u.email || '—')}</td>
+        <td>${roleBadge(u.role)}</td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-secondary btn-sm btn-icon" onclick="viewUser(${u.id})" title="View details">
+              <i class="bi bi-eye-fill"></i>
+            </button>
+            ${(u.role||'').toUpperCase() !== 'ADMIN' ? `
+            <button class="btn btn-danger btn-sm btn-icon" onclick="confirmDelete(${u.id},'${esc(u.name)}')" title="Delete user">
+              <i class="bi bi-trash3-fill"></i>
+            </button>` : ''}
+          </div>
+        </td>
+      </tr>`).join('');
+
+    renderPagination('usersPagination', page, filtered.length, PER_PAGE, 'goPage');
+  }
+
+  /* ── PAGINATION CALLBACK ── */
+  function goPage(p) { page = p; renderTable(); }
+
+  /* ── VIEW USER MODAL ── */
+  async function viewUser(id) {
+    document.getElementById('userModalBody').innerHTML =
+      '<div style="text-align:center;padding:24px"><div class="spinner spinner-lg" style="margin:0 auto"></div></div>';
+    Modal.open('userModal');
+
+    try {
+      const u = await http.get(`/admin/users/${id}`);
+      document.getElementById('userModalBody').innerHTML = `
+        <div style="text-align:center;margin-bottom:20px">
+          ${avatarCircle(u.name, 64)}
+          <div style="font-size:18px;font-weight:700;margin-top:12px">${esc(u.name||'—')}</div>
+          <div style="color:var(--ink2);font-size:13px;margin-top:3px">${esc(u.email||'—')}</div>
+          <div style="margin-top:10px">${roleBadge(u.role)}</div>
+        </div>
+        <div style="background:var(--hover);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px">
+            <span style="color:var(--ink3)">User ID</span>
+            <span class="td-mono">#${u.id}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px">
+            <span style="color:var(--ink3)">Role</span>
+            <span style="font-weight:500">${esc(u.role||'—')}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px">
+            <span style="color:var(--ink3)">Email</span>
+            <span style="font-weight:500">${esc(u.email||'—')}</span>
+          </div>
+        </div>`;
+    } catch (e) {
+      document.getElementById('userModalBody').innerHTML =
+        `<div class="alert-error"><i class="bi bi-exclamation-triangle-fill"></i> Failed to load user: ${esc(e.message)}</div>`;
+    }
+  }
+
+  /* ── DELETE — two-step confirm ── */
+  function confirmDelete(id, name) {
+    pendingDeleteId = id;
+    document.getElementById('confirmDesc').textContent = `Delete "${name}"? This cannot be undone.`;
+    Modal.open('confirmModal');
+  }
+
+  document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+    if (!pendingDeleteId) return;
+    const btn = document.getElementById('confirmDeleteBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner" style="display:inline-block;vertical-align:middle;margin-right:6px"></div> Deleting…';
+    try {
+      /* Backend: DELETE /api/admin/users/{id} → 204 No Content */
+      await http.delete(`/admin/users/${pendingDeleteId}`);
+      Toast.success('User deleted successfully.');
+      Modal.close('confirmModal');
+      loadUsers();
+    } catch (e) {
+      Toast.error(e.message || 'Delete failed');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-trash3-fill"></i> Delete';
+      pendingDeleteId = null;
+    }
+  });
+
+  /* ── EVENTS ── */
+  let searchTimer;
+  document.getElementById('searchInput').addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 300);
+  });
+  document.getElementById('roleFilter').addEventListener('change', applyFilter);
+
+  loadUsers();
+</script>
+</body>
+</html>

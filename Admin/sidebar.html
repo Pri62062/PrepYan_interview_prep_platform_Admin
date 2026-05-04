@@ -1,0 +1,54 @@
+<!-- sidebar.html — injected via JS into every admin page -->
+<div class="admin-layout">
+  <aside class="sidebar">
+    <a href="dashboard.html" class="sidebar-logo">
+      <div class="logo-mark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="logo-name">PrepYan</span>
+      <span class="admin-badge">Admin</span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">Main</div>
+      <a href="dashboard.html" class="nav-item">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+
+      <div class="nav-section">Management</div>
+      <a href="users.html" class="nav-item">
+        <i class="bi bi-people-fill"></i> Users
+      </a>
+      <a href="questions.html" class="nav-item">
+        <i class="bi bi-collection-fill"></i> Questions
+      </a>
+
+      <div class="nav-section">Analytics</div>
+      <a href="attempts.html" class="nav-item">
+        <i class="bi bi-lightning-charge-fill"></i> Attempts
+      </a>
+      <a href="ai-logs.html" class="nav-item">
+        <i class="bi bi-robot"></i> AI Logs
+      </a>
+
+      <div class="nav-divider"></div> 
+       <a href="" class="nav-item" target="_blank">
+        <i class="bi bi-box-arrow-up-right"></i> View User Site
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-profile">
+        <div class="admin-av" data-admin-av>A</div>
+        <div class="admin-info">
+          <div class="admin-name" data-admin-name>Admin</div>
+          <div class="admin-role-txt" data-admin-role>ADMIN</div>
+        </div>
+        <button class="btn-logout" data-logout title="Sign out">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
